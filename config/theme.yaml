@@ -1,4 +1,4 @@
-# nera-theme-blog/config/theme.yaml — defaults ("Plain", ROADMAP-themes §S4.4)
+# nera-theme-blog/config/theme.yaml — defaults ("Plain")
 label: Blog
 tokens:
     color:

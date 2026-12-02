@@ -1,4 +1,4 @@
-//- The front page (§S4.1, §S11.7, Plain): the header (title and lead), the
+//- The front page (Plain): the header (title and lead), the
 //- body when there is one, the newest post large under t('Latest post')
 //- (the opening, never counted), the next `blog.home_posts` posts under
 //- t('Recent posts') with the link t('All posts'), the featured series, the
@@ -10,19 +10,19 @@ block main
     if String(content || '').trim()
         .page__body
             != content
-    if themeBlog.latestPost(pageLang({ meta }))
+    if neraTheme.latestPost(pageLang({ meta }))
         section.post-list
             h2.post-list__title= t('Latest post')
             ol.post-list__items
-                each item in [themeBlog.latestPost(pageLang({ meta }))]
+                each item in [neraTheme.latestPost(pageLang({ meta }))]
                     - const position = 0
                     - const featured = true
                     include ../partials/post-card.pug
-    if themeBlog.homePosts(pageLang({ meta })).length
+    if neraTheme.homePosts(pageLang({ meta })).length
         section.post-list
             h2.post-list__title= t('Recent posts')
             ol.post-list__items
-                each item, index in themeBlog.homePosts(pageLang({ meta }))
+                each item, index in neraTheme.homePosts(pageLang({ meta }))
                     - const position = index + 1
                     - const featured = false
                     include ../partials/post-card.pug

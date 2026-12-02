@@ -355,7 +355,7 @@ block main
 
 The views and partials, all part of the contract: `layouts/layout.pug`; `partials/head.pug`, `tokens.pug`, `helpers.pug`, `header.pug`, `lang-switch.pug`, `footer.pug`, `scripts.pug`, `page-header.pug` (the page's `<h1>` and lead), `post-card.pug` (one post in a list; `item`, `position` and `featured` in scope), `home-series.pug`, `home-highlight.pug` and `home-about.pug` (the home's blocks); the seams above; `pages/home.pug`, `post.pug`, `archive.pug`, `tag.pug`, `default.pug`.
 
-`partials/helpers.pug` defines the functions the views call: `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. A layout of your own includes it first (`include ../partials/helpers.pug`). It also defines `themeBlog`, an object the theme's own views use internally; it is not part of the contract.
+`partials/helpers.pug` defines the functions the views call: `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. A layout of your own includes it first (`include ../partials/helpers.pug`). It also defines `neraTheme`, an object the theme's own views use internally; it is not part of the contract.
 
 ### Classes
 

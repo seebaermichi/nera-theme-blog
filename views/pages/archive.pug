@@ -1,4 +1,4 @@
-//- All posts (§S4.1, §S11.7): header, body, one section per year (newest
+//- All posts: header, body, one section per year (newest
 //- first) with the year's count; each row shows day and month (the year is
 //- the heading) and the title; the tag-cloud seam at the end.
 extends ../layouts/layout.pug
@@ -8,7 +8,7 @@ block main
     if String(content || '').trim()
         .page__body
             != content
-    each group in themeBlog.postsByYear(pageLang({ meta }))
+    each group in neraTheme.postsByYear(pageLang({ meta }))
         section.post-archive__year
             h2
                 | #{group.year}
@@ -16,6 +16,6 @@ block main
             ul.post-archive__list
                 each item in group.posts
                     li.post-archive__item
-                        time(datetime=isoDate(item.meta.createdAt))= themeBlog.dayMonth(item.meta.createdAt, pageLang(item))
+                        time(datetime=isoDate(item.meta.createdAt))= neraTheme.dayMonth(item.meta.createdAt, pageLang(item))
                         a(href=item.meta.href)= item.meta.title
     include ../partials/tag-cloud.pug

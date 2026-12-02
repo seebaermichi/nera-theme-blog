@@ -1,5 +1,5 @@
 /*
- * @nera-static/theme-blog — "Plain" (ROADMAP-themes §S4.4).
+ * @nera-static/theme-blog — "Plain".
  *
  * Black on white, one system sans-serif, no colour. The page has two axes:
  * a narrow margin on the left that holds dates and years, and the column
@@ -9,7 +9,7 @@
  *
  * Every token is read as var(--theme-…, <default>), so the page is styled
  * even without the inline token style element. Selectors use the theme's public
- * classes (§S4.6) and the plugin classes of §S4.5 only.
+ * classes and the plugin classes the README lists, nothing else.
  *
  * No animation, no smooth scrolling; transitions only for visitors who have
  * not asked for reduced motion. No web fonts, no url().
@@ -23,7 +23,7 @@
     box-sizing: border-box;
 }
 
-/* size.base is the body text size (§S11.3); the root font size stays the
+/* size.base is the body text size; the root font size stays the
    browser's, so rem keeps its meaning in all four blog themes. */
 html {
     -webkit-text-size-adjust: 100%;
@@ -1328,7 +1328,7 @@ span.lang-switch__link {
     }
 }
 
-/* --- Links that open a new tab (§S11.5) ---------------------------------- */
+/* --- Links that open a new tab ----------------------------------------------- */
 
 /* The site opens external links in a new tab (plugin-link-attributes,
    plugin-social-media-links); the theme sets no target, it only marks it. */
