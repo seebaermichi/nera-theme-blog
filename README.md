@@ -157,7 +157,7 @@ The theme has no search page of its own and ships no JavaScript, but it styles `
 
 ```bash
 npm install @nera-static/plugin-search
-npx nera-search     # publishes theme/views/vendor/plugin-search/search.pug and theme/assets/js/search.js
+npx nera-search     # publishes theme/views/vendor/plugin-search/search.pug; every build ships the script to /_nera/search.js
 ```
 
 ```yaml
@@ -186,7 +186,7 @@ block main
 ```pug
 //- theme/views/partials/scripts-extra.pug — the script at the end of <body>, on the search page only
 if meta.layout === 'pages/search.pug'
-    script(src='/js/search.js')
+    script(src='/_nera/search.js')
 ```
 
 ```markdown
@@ -355,7 +355,7 @@ block main
 
 The views and partials, all part of the contract: `layouts/layout.pug`; `partials/head.pug`, `tokens.pug`, `helpers.pug`, `header.pug`, `lang-switch.pug`, `footer.pug`, `scripts.pug`, `page-header.pug` (the page's `<h1>` and lead), `post-card.pug` (one post in a list; `item`, `position` and `featured` in scope), `home-series.pug`, `home-highlight.pug` and `home-about.pug` (the home's blocks); the seams above; `pages/home.pug`, `post.pug`, `archive.pug`, `tag.pug`, `default.pug`.
 
-`partials/helpers.pug` defines the functions the views call: `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. A layout of your own includes it first (`include ../partials/helpers.pug`). It also defines `neraTheme`, an object the theme's own views use internally; it is not part of the contract.
+`partials/helpers.pug` defines the functions the views call: `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. `pageLang(page)` is the page's `lang`, else the site's, else `en`, each trimmed. A layout of your own includes it first (`include ../partials/helpers.pug`). It also defines `neraTheme`, the object every Nera theme keeps its internal helpers in; it is not part of the contract.
 
 ### Classes
 
@@ -377,11 +377,11 @@ The plugin classes the theme styles, all optional peer dependencies:
 |---|---|---|
 | `@nera-static/plugin-tags` | `^3.4.1` | `tag-cloud`, `tag-cloud__item`, `tag-links`, `tag-links__item`, `tag-overview` and its elements (`__header`, `__title`, `__image`, `__content`, `__item`, `__item-title`, `__item-date`, `__item-description`, `__item-link`) |
 | `@nera-static/plugin-page-pagination` | `^2.4.0` | `page-pagination`, `page-pagination__link`, `page-pagination__link--previous`, `page-pagination__link--next` |
-| `@nera-static/plugin-code-blocks` | `^1.2.1` | `nera-code` (custom properties only), `nera-code-scope` |
+| `@nera-static/plugin-code-blocks` | `^2.0.0` | `nera-code` (custom properties only), `nera-code-scope` |
 | `@nera-static/plugin-images` | `^1.0.3` | `nera-image`, `nera-image__caption` |
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav`; keep the plugin's default class names |
-| `@nera-static/plugin-search` | `^2.4.0` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` — on your site's own search page (see [Search](#search)); `search__title` is not styled, the page header is the page's `<h1>` |
-| `@nera-static/plugin-social-media-links` | `^2.3.0` | `social-media-links`, `social-media-links__list`, `__item`, `__link`, `__icon`, `__label` — only inside `.site-footer` |
+| `@nera-static/plugin-search` | `^3.0.0` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` — on your site's own search page (see [Search](#search)); `search__title` is not styled, the page header is the page's `<h1>` |
+| `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links`, `social-media-links__list`, `__item`, `__link`, `__icon`, `__label` — only inside `.site-footer` |
 
 ## What your site must do
 
@@ -424,7 +424,7 @@ The theme follows semantic versioning over its contract: view, partial, seam and
 ```bash
 npm ci
 npm run lint
-npx vitest run     # builds the fixture site in temporary copies and checks it
+npm test           # builds the fixture site in temporary copies and checks it (npm run test:watch watches)
 ```
 
 To look at the fixture site: `cd test/site && npx nera build && npx nera serve`.

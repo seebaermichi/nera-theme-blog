@@ -2,6 +2,45 @@
 
 All notable changes to `@nera-static/theme-blog` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [3.0.0] - 2026-12-02
+
+The theme on the conventions every Nera theme shares, and on the current majors of the plugins it styles. Its look, markup, classes, tokens and `config/theme.yaml` keys are unchanged.
+
+### Changed
+
+-   **BREAKING**: the object that holds the theme's internal helpers is `neraTheme` (was `themeBlog`), the name every Nera theme uses. It is not part of the contract, but a layout or partial your site copied from the theme and that calls `themeBlog.…` fails the build until it says `neraTheme.…` (see Migration).
+-   **BREAKING**: the optional peers are `@nera-static/plugin-search` `^3.0.0` (was `^2.4.0`), `@nera-static/plugin-social-media-links` `^3.0.0` (was `^2.3.0`) and `@nera-static/plugin-code-blocks` `^2.0.0` (was `^1.2.1`). Their markup and classes are the same as before, so the theme styles them unchanged; a site still on an older major of one of them gets a peer conflict from npm until it updates that plugin.
+-   `pageLang(page)` trims the page's and the site's `lang` and falls back to `en`, and `<html lang>` is now `pageLang({ meta })`: the page's trimmed `lang`, else the site's, else `en`, as before for every site that sets a `lang`. A page in a site without any `lang` used to get `undefined` from `pageLang`; it now counts as English in the home and archive lists and the language switch.
+-   The README's "Search" section follows plugin-search 3.0.0: `npx nera-search` publishes the template only, and the `scripts-extra.pug` override loads `/_nera/search.js`, where every build puts the plugin's script.
+-   The token defaults `color.bg`, `color.accent` and `color.accent_text` are written `#fff` and `#000` (were `#ffffff` and `#000000`): the same colours, so the page looks the same.
+-   `CHANGELOG.md` is in the package.
+-   Internal: `npm run lint` runs `nera-stan`, the tests use the theme suites of `@nera-static/test-utils`, and `npm test` runs the suite once (`npm run test:watch` watches). No published file names an internal spec section any more.
+
+### Migration from v2.x
+
+1.  Search your site's `theme/views/` for the old name and rename it:
+
+    ```bash
+    grep -rn 'themeBlog' theme/views
+    ```
+
+    ```pug
+    //- before
+    each href in themeBlog.extraCss()
+    //- after
+    each href in neraTheme.extraCss()
+    ```
+
+    A site that only fills the seams and never copied a theme file has nothing to change.
+
+2.  Update the plugins the theme styles, if your site uses them, to the majors it now names, and follow each plugin's own migration:
+
+    ```bash
+    npm install @nera-static/plugin-search@^3.0.0 @nera-static/plugin-social-media-links@^3.0.0 @nera-static/plugin-code-blocks@^2.0.0
+    ```
+
+    With plugin-search 3, publish its template again (`npx nera-search --force`), delete `theme/assets/js/search.js`, and load `/_nera/search.js` in your `scripts-extra.pug` instead of `/js/search.js` (the README's "Search" section shows the override).
+
 ## [2.1.0] - 2026-11-26
 
 ### Added
