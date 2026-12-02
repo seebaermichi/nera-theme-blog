@@ -1,7 +1,7 @@
 // §S7 "Distinct": blog's body font stack is not business's default, and
 // blog's page types differ from business's (§S3.1 vs §S4.1).
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 import { BUSINESS_FONT_BODY, BUSINESS_PAGE_TYPES, PAGE_TYPES } from './helpers/contract.js'

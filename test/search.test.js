@@ -2,8 +2,8 @@
 // of the site's own, the plugin's script through the scripts-extra.pug seam
 // on that page only, one index per language, a menu item and a language
 // switch between the two pages.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { attr, elementByClass, page, tags } from './helpers/html.js'

@@ -7,8 +7,8 @@
 // current part marked, its facts and prev/next of plugin-page-pagination; a
 // post without a picture renders no empty media element; a code block uses
 // the --nera-code-* mapping.
-import fs from 'fs'
-import path from 'path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT } from './helpers/site.js'
 import { CODE_MAPPING } from './helpers/contract.js'
@@ -198,7 +198,7 @@ describe('Starter fit: post', () => {
 describe('Starter fit: code blocks', () => {
     it('maps every --nera-code-* property onto the theme\'s tokens on .nera-code', () => {
         const rule = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, prelude]) =>
-            prelude.split(',').map((s) => s.trim()).includes('.nera-code')
+            prelude.split(',').map((s) => s.trim()).includes('.nera-code'),
         )
         expect(rule).toBeDefined()
         for (const [property, value] of Object.entries(CODE_MAPPING)) {

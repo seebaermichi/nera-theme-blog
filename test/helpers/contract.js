@@ -52,12 +52,12 @@ export const TOKENS = {
 // text size, so width and measure are 800 px and 612 px (§S11.3).
 export const TOKEN_DEFAULTS = {
     color: {
-        bg: '#ffffff',
+        bg: '#fff',
         surface: '#f5f5f4',
         text: '#141414',
         muted: '#676767',
-        accent: '#000000',
-        accent_text: '#ffffff',
+        accent: '#000',
+        accent_text: '#fff',
         border: '#e4e4e2',
         focus: '#141414',
     },

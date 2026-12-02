@@ -18,11 +18,13 @@ rules:
     a11y-target-blank: "off"
     a11y-reduced-motion: error
     privacy-third-party: error
+    privacy-consent-leak: error
     privacy-insecure: error
     privacy-storage: error
     legal-imprint-link: error
     legal-privacy-link: error
     legal-outdated-law: error
+    seo-jsonld: error
 legal:
     imprint:
         en: /imprint.html

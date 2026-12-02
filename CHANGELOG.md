@@ -71,9 +71,9 @@ The look "Plain" and the contract the theme now shares with `@nera-static/theme-
 
 -   The `feed-link.pug` seam is no longer "reserved for the planned" `@nera-static/plugin-feed`: the plugin is released, so the seam's comment and the README show its override, `include /vendor/plugin-feed/feed-link` (after `npx nera-feed`, with `origin` set in `config/app.yaml`). The seam itself is unchanged.
 
-## [1.0.1] - 2026-10-15 [NOT PUBLISHED]
+## [1.0.1] - 2026-10-15
 
-The `v1.0.1` tag's CI publish failed in the package test under npm 12 (`npm pack --json` changed shape), so 1.0.1 never reached npm; its change ships in 1.0.2.
+Not published: the `v1.0.1` tag's CI publish failed in the package test under npm 12 (`npm pack --json` changed shape), so 1.0.1 never reached npm; its change ships in 1.0.2.
 
 ## [1.0.0] - 2026-10-14
 

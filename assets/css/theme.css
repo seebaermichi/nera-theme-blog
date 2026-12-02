@@ -8,7 +8,7 @@
  * everything stacks. Links are underlined, never coloured.
  *
  * Every token is read as var(--theme-…, <default>), so the page is styled
- * even without the inline token <style>. Selectors use the theme's public
+ * even without the inline token style element. Selectors use the theme's public
  * classes (§S4.6) and the plugin classes of §S4.5 only.
  *
  * No animation, no smooth scrolling; transitions only for visitors who have
@@ -33,7 +33,7 @@ html {
 body {
     margin: 0;
     font-size: var(--theme-size-base, 1.0625rem);
-    background: var(--theme-color-bg, #ffffff);
+    background: var(--theme-color-bg, #fff);
     color: var(--theme-color-text, #141414);
     font-family: var(--theme-font-body, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
     line-height: 1.65;
@@ -89,7 +89,7 @@ li + li {
 }
 
 a {
-    color: var(--theme-color-accent, #000000);
+    color: var(--theme-color-accent, #000);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--theme-color-muted, #676767);
@@ -98,7 +98,7 @@ a {
 
 a:hover {
     text-decoration-thickness: 2px;
-    text-decoration-color: currentColor;
+    text-decoration-color: currentcolor;
 }
 
 :focus-visible {
@@ -191,8 +191,8 @@ pre code {
     left: 0.5313rem;
     z-index: 10;
     padding: 0.5313rem 0.9563rem;
-    background: var(--theme-color-accent, #000000);
-    color: var(--theme-color-accent-text, #ffffff);
+    background: var(--theme-color-accent, #000);
+    color: var(--theme-color-accent-text, #fff);
     font-size: 0.9563rem;
 }
 
@@ -598,7 +598,7 @@ span.lang-switch__link {
 .post-list__more,
 .button {
     display: inline-block;
-    color: var(--theme-color-accent, #000000);
+    color: var(--theme-color-accent, #000);
     font-weight: 600;
 }
 
@@ -656,8 +656,7 @@ span.lang-switch__link {
 
 .home-series .button {
     order: 1;
-    align-self: start;
-    justify-self: start;
+    place-self: start start;
     margin-top: 1rem;
 }
 
@@ -898,7 +897,7 @@ span.lang-switch__link {
     display: block;
     width: 100%;
     padding: 0.6375rem 0.7969rem;
-    background: var(--theme-color-bg, #ffffff);
+    background: var(--theme-color-bg, #fff);
     color: var(--theme-color-text, #141414);
     border: 1px solid var(--theme-color-text, #141414);
     border-radius: var(--theme-size-radius, 0.375rem);
@@ -985,10 +984,10 @@ span.lang-switch__link {
 
 .nera-code-scope,
 .nera-code {
-    --nera-code-bg: var(--theme-color-bg, #ffffff);
+    --nera-code-bg: var(--theme-color-bg, #fff);
     --nera-code-ink: var(--theme-color-text, #141414);
     --nera-code-muted: var(--theme-color-muted, #676767);
-    --nera-code-accent: var(--theme-color-accent, #000000);
+    --nera-code-accent: var(--theme-color-accent, #000);
     --nera-code-line: var(--theme-color-border, #e4e4e2);
     --nera-code-font: var(--theme-font-mono, ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace);
     --nera-code-radius: var(--theme-size-radius, 0.375rem);
