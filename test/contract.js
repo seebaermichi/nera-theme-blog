@@ -1,5 +1,7 @@
-// The theme's contract as ROADMAP-themes.md states it (§S2, §S4, and the
-// shared contract of the blog themes, §S11, §S12), in one place for the tests.
+// The theme's contract: what a site may rely on, and the shared contract of
+// the four blog themes. Renaming or removing any of it is a breaking
+// release. The suite tests (contract, coupling, plugin-classes) and the
+// theme's own tests read it.
 
 export const VIEWS = [
     'layouts/layout.pug',
@@ -196,6 +198,10 @@ export const WITHDRAWN_CLASSES = ['callout', 'duo', 'bw', 'post-nav', 'post-card
 
 export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...SHARED_CLASSES]
 
+// The plugin data a view must never read (it reaches a page through a seam
+// the site fills).
+export const PLUGIN_DATA = ['tagLinks', 'tagCloud', 'taggedPages', 'pagePagination', 'images', 'socialMediaLinks', 'feeds', 'nav']
+
 // §S4.5 with the peer floors decided for 1.0.0 (§S8, last paragraph).
 export const PLUGIN_CLASSES = {
     '@nera-static/plugin-tags': {
@@ -267,6 +273,20 @@ export const PLUGIN_CLASSES = {
     },
 }
 
+// The peers, in the order of PLUGIN_CLASSES.
+export const PLUGINS = Object.keys(PLUGIN_CLASSES)
+
+// Classes plugin-navigation builds at render time, matched by the source
+// that builds them.
+export const COMPUTED = {
+    nav: /navBlock = \(app\.nav && app\.nav\.navClass\) \|\| 'nav'/,
+    'nav--list': /`\$\{navBlock\}--list`/,
+    'nav__item': /`\$\{navBlock\}__item`/,
+    'nav__link': /`\$\{navBlock\}__link`/,
+    'nav__link--active': /'nav__link--active'/,
+    'nav__link--active-path': /'nav__link--active-path'/,
+}
+
 // plugin-code-blocks' custom properties, mapped onto the theme's tokens (§S4.4).
 export const CODE_MAPPING = {
     '--nera-code-bg': 'var(--theme-color-bg',
@@ -282,3 +302,37 @@ export const CODE_MAPPING = {
 export const BUSINESS_FONT_BODY =
     'system-ui, -apple-system, \'Segoe UI\', Roboto, \'Helvetica Neue\', Arial, sans-serif'
 export const BUSINESS_PAGE_TYPES = ['default', 'home', 'contact', 'list', 'gallery']
+
+// The options of contractSuite (@nera-static/test-utils/theme).
+export const CONTRACT = {
+    views: VIEWS,
+    seams: SEAMS,
+    // tag-overview renders a plugin-free default list of the tag's posts
+    filledSeams: ['partials/tag-overview.pug'],
+    withdrawnSeams: WITHDRAWN_SEAMS,
+    pageTypes: PAGE_TYPES.map((type) => `pages/${type}.pug`),
+    blocks: BLOCKS,
+    helpers: HELPERS,
+    globals: ['themeBlog'],
+    keys: THEME_KEYS,
+    tokens: TOKENS,
+    values: {
+        'label': 'Blog',
+        'extra_css': [],
+        'footer_links': [],
+        // home_posts counts the posts after the newest, which opens the
+        // home: 9, so the home lists ten posts, as 1.x did
+        'blog': { post_layouts: ['pages/post.pug'], home_posts: 9, featured_series: '', highlight_tag: '' },
+        'author': { name: '', bio: '', href: '' },
+        'tokens.color': TOKEN_DEFAULTS.color,
+        'tokens.size': TOKEN_DEFAULTS.size,
+        // system stacks only, no webfont
+        'tokens.font.body': /^ui-sans-serif, .*sans-serif$/,
+        'tokens.font.mono': /^ui-monospace, .*monospace$/,
+    },
+    tKeys: T_KEYS,
+    classes: PUBLIC_CLASSES,
+    absentClasses: [...NOT_RENDERED, ...WITHDRAWN_CLASSES],
+    pluginData: PLUGIN_DATA,
+    contentOutputOnly: true,
+}

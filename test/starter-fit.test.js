@@ -10,9 +10,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { CODE_MAPPING } from './helpers/contract.js'
-import { attr, countTags, elementByClass, page, pages, stripTags, tags } from './helpers/html.js'
+import { attr, countTags, elementByClass, page, pages, stripTags, tags } from '@nera-static/test-utils'
+import { CODE_MAPPING } from './contract.js'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const pub = builds.default.public
@@ -20,6 +20,8 @@ const sections = (html, className) => html.split(`<section class="${className}"`
 const datetimes = (html) => tags(html, 'time').map((a) => attr(a, 'datetime'))
 const isDescending = (list) => list.every((value, i) => i === 0 || list[i - 1] >= value)
 const cardHrefs = (html) => tags(html, 'a').filter((a) => /post-card__link/.test(a)).map((a) => attr(a, 'href'))
+// A RegExp of the parts in order, so a long pattern fits on its lines.
+const re = (...parts) => new RegExp(parts.map((part) => part.source).join(''))
 const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'theme.css'), 'utf-8')
 
 describe('Starter fit: home', () => {
@@ -44,7 +46,7 @@ describe('Starter fit: home', () => {
             expect(opening).toMatch(/<li class="post-list__item">\s*<article class="post-card post-card--featured">/)
         })
 
-        it(`${lang}: lists the next five posts (home_posts: 5, the opening not counted), newest first, none featured`, () => {
+        it(`${lang}: lists the next five posts (home_posts: 5, opening not counted), newest first, unfeatured`, () => {
             const [, list] = sections(page(pub, home), 'post-list')
             expect(list).toMatch(new RegExp(`^>\\s*<h2 class="post-list__title">${recent}</h2>`))
             expect(cardHrefs(list)).toEqual(['no-analytics', 'plain-text', 'forty-lines', 'notebooks', 'no-comments'].map((slug) => `${prefix}${slug}.html`))
@@ -68,23 +70,38 @@ describe('Starter fit: home', () => {
     it('gives a card its picture, title, description and date; a card without a picture has no media element', () => {
         const [, list] = sections(html, 'post-list')
         const [, withPicture, without] = list.split('<li class="post-list__item">')
-        expect(withPicture).toMatch(/<div class="post-card__media">\s*<picture>[\s\S]*<img class="post-card__image"[^>]*alt="A dark mountain ridge under heavy cloud"[^>]*loading="lazy"/)
-        expect(withPicture).toMatch(/<div class="post-card__body">\s*<h3 class="post-card__title"><a class="post-card__link" href="\/posts\/no-analytics\.html">A year without analytics<\/a><\/h3>/)
+        expect(withPicture).toMatch(re(
+            /<div class="post-card__media">\s*<picture>[\s\S]*<img class="post-card__image"/,
+            /[^>]*alt="A dark mountain ridge under heavy cloud"[^>]*loading="lazy"/,
+        ))
+        expect(withPicture).toMatch(re(
+            /<div class="post-card__body">\s*<h3 class="post-card__title"><a class="post-card__link" href="/,
+            /\/posts\/no-analytics\.html">A year without analytics<\/a><\/h3>/,
+        ))
         expect(withPicture).toMatch(/<p class="post-card__excerpt">I removed the visitor counter/)
-        expect(withPicture).toMatch(/<p class="post-card__meta"><time class="post-card__date" datetime="2026-10-02">October 2, 2026<\/time><\/p>/)
+        expect(withPicture).toMatch(re(
+            /<p class="post-card__meta">/,
+            /<time class="post-card__date" datetime="2026-10-02">October 2, 2026<\/time><\/p>/,
+        ))
         expect(without).not.toContain('post-card__media')
         expect(without).not.toContain('<picture')
     })
 
     it('shows the featured series: label, name, Read more to part one, the parts in order', () => {
         const series = elementByClass(html, 'section', 'home-series')
-        expect(series).toMatch(/<p>Series<\/p>\s*<h2>A small website<\/h2>\s*<a class="button" href="\/posts\/small-site-domain\.html">Read more<\/a>/)
+        expect(series).toMatch(re(
+            /<p>Series<\/p>\s*<h2>A small website<\/h2>\s*<a class="button" href="/,
+            /\/posts\/small-site-domain\.html">Read more<\/a>/,
+        ))
         expect(tags(series.split('<ol>')[1], 'a').map((a) => attr(a, 'href'))).toEqual([
             '/posts/small-site-domain.html',
             '/posts/small-site-hosting.html',
             '/posts/small-site-feed.html',
         ])
-        expect(elementByClass(page(pub, 'de/index.html'), 'section', 'home-series')).toMatch(/<p>Serie<\/p>[\s\S]*href="\/de\/posts\/small-site-domain\.html">Weiterlesen</)
+        expect(elementByClass(page(pub, 'de/index.html'), 'section', 'home-series')).toMatch(re(
+            /<p>Serie<\/p>[\s\S]*href="\/de\/posts/,
+            /\/small-site-domain\.html">Weiterlesen</,
+        ))
     })
 
     it('shows the highlight list: the tag as heading, the four newest posts with it, each with its date', () => {
@@ -96,16 +113,28 @@ describe('Starter fit: home', () => {
             '/posts/forty-lines.html',
             '/posts/notebooks.html',
         ])
-        expect(list).toMatch(/<li><a href="\/posts\/door-closed\.html">Writing with the door closed<\/a><time datetime="2026-11-18">November 18, 2026<\/time><\/li>/)
+        expect(list).toMatch(re(
+            /<li><a href="\/posts\/door-closed\.html">Writing with the door closed/,
+            /<\/a><time datetime="2026-11-18">November 18, 2026<\/time><\/li>/,
+        ))
         expect(list).not.toMatch(/<picture|\/tags\//)
     })
 
     it('shows the about block: initials, label, name, bio, Read more to author.href', () => {
         const about = elementByClass(html, 'section', 'home-about')
         expect(about).toMatch(/<span class="home-about__mark" aria-hidden="true">AE<\/span>/)
-        expect(about).toMatch(/<p>About the author<\/p>\s*<h2>Ada Example<\/h2>\s*<p>Edits technical documentation by day\./)
-        expect(about).toMatch(/<div class="home-about__links"><a class="button" href="\/about\.html">Read more<\/a><\/div>/)
-        expect(elementByClass(page(pub, 'de/index.html'), 'section', 'home-about')).toMatch(/href="\/de\/ueber-uns\.html">Weiterlesen</)
+        expect(about).toMatch(re(
+            /<p>About the author<\/p>\s*<h2>Ada Example<\/h2>/,
+            /\s*<p>Edits technical documentation by day\./,
+        ))
+        expect(about).toMatch(re(
+            /<div class="home-about__links"><a class="button" href="/,
+            /\/about\.html">Read more<\/a><\/div>/,
+        ))
+        expect(elementByClass(page(pub, 'de/index.html'), 'section', 'home-about')).toMatch(re(
+            /href="\/de\/ueber-uns/,
+            /\.html">Weiterlesen</,
+        ))
     })
 
     it('ends with the tag cloud', () => {
@@ -125,7 +154,10 @@ describe('Starter fit: post', () => {
     it('shows the header: title, the author line with the mark, published and updated, the lead', () => {
         const header = elementByClass(html, 'header', 'post__header')
         expect(header).toMatch(/^\s*<h1 class="post__title">Writing with the door closed<\/h1>/)
-        expect(header).toMatch(/<span class="post-author">By <span class="post-author__mark" aria-hidden="true">AE<\/span><span class="post__author post-author__name">Ada Example<\/span><\/span>/)
+        expect(header).toMatch(re(
+            /<span class="post-author">By <span class="post-author__mark" aria-hidden="true">AE/,
+            /<\/span><span class="post__author post-author__name">Ada Example<\/span><\/span>/,
+        ))
         expect(header).toMatch(/Published <time class="post__date" datetime="2026-11-18">November 18, 2026<\/time>/)
         expect(header).toMatch(/Updated <time class="post__updated" datetime="2026-11-21">November 21, 2026<\/time>/)
         expect(header).toMatch(/<p class="post__lead">First drafts are for one reader\./)
@@ -141,14 +173,20 @@ describe('Starter fit: post', () => {
     it('renders no media element for a post without a picture, and the picture eagerly for one with it', () => {
         expect(html).not.toContain('post__media')
         const media = elementByClass(page(pub, 'posts/no-analytics.html'), 'div', 'post__media')
-        expect(media).toMatch(/<img class="post__image" [^>]*alt="A dark mountain ridge under heavy cloud"[^>]*loading="eager"/)
+        expect(media).toMatch(re(
+            /<img class="post__image" /,
+            /[^>]*alt="A dark mountain ridge under heavy cloud"[^>]*loading="eager"/,
+        ))
     })
 
     it('shows its facts after the picture, before the text', () => {
         const post = page(pub, 'posts/no-analytics.html')
         const facts = elementByClass(post, 'dl', 'post-facts')
         expect(tags(facts, 'dt').length).toBe(4)
-        expect(facts).toMatch(/<div class="post-facts__item">\s*<dt class="post-facts__label">Visitors counted<\/dt>\s*<dd class="post-facts__value">0<\/dd>\s*<\/div>/)
+        expect(facts).toMatch(re(
+            /<div class="post-facts__item">\s*<dt class="post-facts__label">Visitors counted/,
+            /<\/dt>\s*<dd class="post-facts__value">0<\/dd>\s*<\/div>/,
+        ))
         expect(stripTags(facts).replace(/\s+/g, ' ').trim()).toBe('Visitors counted 0 Scripts removed 2 Cookie banners none Time saved 1 hour a week')
         expect(post.indexOf('class="post-facts"')).toBeGreaterThan(post.indexOf('class="post__media"'))
         expect(post.indexOf('class="post-facts"')).toBeLessThan(post.indexOf('class="post__body'))
@@ -157,14 +195,23 @@ describe('Starter fit: post', () => {
 
     it('shows the series line above the title and lists the parts, the current one marked', () => {
         const part = page(pub, 'posts/small-site-hosting.html')
-        expect(elementByClass(part, 'header', 'post__header')).toMatch(/^\s*<p class="post__series">Series: A small website · Part 2<\/p>\s*<h1/)
+        expect(elementByClass(part, 'header', 'post__header')).toMatch(re(
+            /^\s*<p class="post__series">Series: A small website · Part 2/,
+            /<\/p>\s*<h1/,
+        ))
         expect(part).toMatch(/<nav class="post-series" aria-label="Series">/)
         const series = elementByClass(part, 'nav', 'post-series')
         expect(series).toContain('<h2 class="post-series__title">A small website</h2>')
         const items = series.split('<li ').slice(1)
         expect(items.length).toBe(3)
-        expect(items[0]).toMatch(/^class="post-series__item"><span>01<\/span><a href="\/posts\/small-site-domain\.html">A domain of your own<\/a>/)
-        expect(items[1]).toMatch(/^class="post-series__item post-series__item--current"><span>02<\/span><a href="\/posts\/small-site-hosting\.html" aria-current="page">/)
+        expect(items[0]).toMatch(re(
+            /^class="post-series__item"><span>01<\/span><a href="/,
+            /\/posts\/small-site-domain\.html">A domain of your own<\/a>/,
+        ))
+        expect(items[1]).toMatch(re(
+            /^class="post-series__item post-series__item--current"><span>02<\/span>/,
+            /<a href="\/posts\/small-site-hosting\.html" aria-current="page">/,
+        ))
         expect(items[2]).toMatch(/^class="post-series__item"><span>03<\/span>/)
         expect(html).not.toContain('post-series')
     })
@@ -176,14 +223,23 @@ describe('Starter fit: post', () => {
         expect(tags(postTags, 'a').map((a) => attr(a, 'href'))).toEqual(['/tags/web.html'])
         const pagination = elementByClass(post, 'div', 'post__pagination')
         expect(pagination).toMatch(/<nav class="page-pagination" aria-label="Pagination">/)
-        expect(pagination).toMatch(/page-pagination__link--previous" href="\/posts\/plain-text\.html">Plain text will outlive us</)
-        expect(pagination).toMatch(/page-pagination__link--next" href="\/posts\/door-closed\.html">Writing with the door closed</)
+        expect(pagination).toMatch(re(
+            /page-pagination__link--previous" href="\/posts/,
+            /\/plain-text\.html">Plain text will outlive us</,
+        ))
+        expect(pagination).toMatch(re(
+            /page-pagination__link--next" href="\/posts/,
+            /\/door-closed\.html">Writing with the door closed</,
+        ))
         expect(elementByClass(page(pub, 'de/posts/no-analytics.html'), 'div', 'post__pagination')).toContain('aria-label="Blätternavigation"')
     })
 
     it('outputs the body as plugin output: the figure with its caption, the code block, the table', () => {
         const body = elementByClass(html, 'div', 'post__body nera-code-scope')
-        expect(body).toMatch(/<figure class="nera-image">[\s\S]*<figcaption class="nera-image__caption">The view from the desk/)
+        expect(body).toMatch(re(
+            /<figure class="nera-image">[\s\S]*/,
+            /<figcaption class="nera-image__caption">The view from the desk/,
+        ))
         expect(body).toMatch(/<div class="nera-code nera-code--shell">/)
         expect(stripTags(body)).toContain('nera build --check')
         expect(body).toMatch(/<table>/)
@@ -191,7 +247,10 @@ describe('Starter fit: post', () => {
 
     it('links the feed through the feed-link seam', () => {
         expect(html).toMatch(/<link rel="alternate" type="application\/atom\+xml" href="\/feed\.xml"/)
-        expect(page(pub, 'de/index.html')).toMatch(/<link rel="alternate" type="application\/atom\+xml" href="\/de\/feed\.xml"/)
+        expect(page(pub, 'de/index.html')).toMatch(re(
+            /<link rel="alternate" type="application/,
+            /\/atom\+xml" href="\/de\/feed\.xml"/,
+        ))
     })
 })
 
@@ -235,7 +294,10 @@ describe('Starter fit: archive, tag page, default page', () => {
 
     it('shows each archive row as day and month (the year is the heading) and the title', () => {
         const [year] = sections(page(pub, 'archive.html'), 'post-archive__year')
-        expect(year).toMatch(/<li class="post-archive__item"><time datetime="2026-11-18">November 18<\/time><a href="\/posts\/door-closed\.html">Writing with the door closed<\/a><\/li>/)
+        expect(year).toMatch(re(
+            /<li class="post-archive__item"><time datetime="2026-11-18">November 18<\/time>/,
+            /<a href="\/posts\/door-closed\.html">Writing with the door closed<\/a><\/li>/,
+        ))
         const [deYear] = sections(page(pub, 'de/archiv.html'), 'post-archive__year')
         expect(deYear).toMatch(/<time datetime="2026-11-18">18\. November<\/time>/)
     })
@@ -257,7 +319,10 @@ describe('Starter fit: archive, tag page, default page', () => {
         const html = page(pub, 'about.html')
         const main = /<main[^>]*>([\s\S]*)<\/main>/.exec(html)[1]
         expect(main).toMatch(/^\s*<header class="page__header">\s*<h1 class="page__title">About<\/h1>/)
-        expect(main.replace(/<header class="page__header">[\s\S]*?<\/header>/, '')).toMatch(/^\s*<div class="page__body">[\s\S]*<\/div>\s*$/)
+        expect(main.replace(/<header class="page__header">[\s\S]*?<\/header>/, '')).toMatch(re(
+            /^\s*<div class="page__body">/,
+            /[\s\S]*<\/div>\s*$/,
+        ))
         expect(main).not.toMatch(/<aside/)
     })
 })

@@ -5,8 +5,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, inject, it } from 'vitest'
-import { ROOT } from './helpers/site.js'
-import { attr, elementByClass, page, tags } from './helpers/html.js'
+import { attr, elementByClass, page, tags } from '@nera-static/test-utils'
+import { ROOT } from './variants.js'
 
 const builds = inject('builds')
 const PAGES = [
@@ -83,7 +83,8 @@ describe('The search page', () => {
 })
 
 describe('The search page looks like Plain', () => {
-    const searchRules = rules(css).filter(({ selectors }) => selectors.some((x) => /\.search(?![\w-])|\.search__/.test(x)))
+    const isSearch = (selector) => /\.search(?![\w-])|\.search__/.test(selector)
+    const searchRules = rules(css).filter(({ selectors }) => selectors.some(isSearch))
     const MEASURE = 'var(--theme-size-measure, 38.25rem)'
 
     it('sets the search block in the measure, in the content column next to the date margin', () => {

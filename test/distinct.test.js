@@ -3,8 +3,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ROOT, loadYaml } from './helpers/site.js'
-import { BUSINESS_FONT_BODY, BUSINESS_PAGE_TYPES, PAGE_TYPES } from './helpers/contract.js'
+import { loadYaml } from '@nera-static/test-utils'
+import { BUSINESS_FONT_BODY, BUSINESS_PAGE_TYPES, PAGE_TYPES } from './contract.js'
+import { ROOT } from './variants.js'
 
 describe('Distinct', () => {
     it('does not use business\'s body font stack', () => {
