@@ -24,13 +24,15 @@ const searchInput = (html) => tags(html, 'input').filter((a) => /search__input/.
 
 describe('The search page', () => {
     for (const { file, href, lang, home, index: indexUrl, label, empty, other } of PAGES) {
-        it(`${lang}: loads /js/search.js once, at the end of <body>, outside <main>`, () => {
+        it(`${lang}: loads /_nera/search.js once, at the end of <body>, outside <main>`, () => {
             const html = page(builds.default.public, file)
             const scripts = tags(html, 'script')
             expect(scripts.length).toBe(1)
-            expect(attr(scripts[0], 'src')).toBe('/js/search.js')
-            expect(html).toMatch(/<\/footer>\s*<script src="\/js\/search\.js"><\/script>\s*<\/body>/)
+            expect(attr(scripts[0], 'src')).toBe('/_nera/search.js')
+            expect(html).toMatch(/<\/footer>\s*<script src="\/_nera\/search\.js"><\/script>\s*<\/body>/)
             expect(html.slice(html.indexOf('<main'), html.indexOf('</main>'))).not.toContain('<script')
+            // the plugin ships the script itself; the fixture keeps no copy
+            expect(fs.existsSync(path.join(builds.default.public, '_nera', 'search.js'))).toBe(true)
         })
 
         it(`${lang}: renders the page header, then the input with its language's index and texts`, () => {
@@ -72,7 +74,7 @@ describe('The search page', () => {
         const build = builds.sub
         for (const { file, index: indexUrl } of PAGES) {
             const html = page(build.public, file)
-            expect(attr(tags(html, 'script')[0], 'src')).toBe('/sub/js/search.js')
+            expect(attr(tags(html, 'script')[0], 'src')).toBe('/sub/_nera/search.js')
             expect(attr(searchInput(html)[0], 'data-search-index')).toBe(`/sub${indexUrl}`)
         }
         expect(index(build, 'search-index.json').every((item) => item.href.startsWith('/sub/'))).toBe(true)

@@ -74,6 +74,6 @@ describe('Package', () => {
         expect(pkg.devDependencies['@nera-static/nera']).toBe('^1.31.0')
         // the fixture's feed and new-tab links (§S11.1), not peers: the theme styles none of their markup
         expect(pkg.devDependencies['@nera-static/plugin-feed']).toBe('^1.0.3')
-        expect(pkg.devDependencies['@nera-static/plugin-link-attributes']).toBe('^2.1.1')
+        expect(pkg.devDependencies['@nera-static/plugin-link-attributes']).toBe('^3.0.0')
     })
 })

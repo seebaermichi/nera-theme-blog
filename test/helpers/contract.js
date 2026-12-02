@@ -227,7 +227,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-code-blocks': {
-        range: '^1.2.1',
+        range: '^2.0.0',
         classes: ['nera-code', 'nera-code-scope'],
     },
     '@nera-static/plugin-images': {
@@ -239,7 +239,7 @@ export const PLUGIN_CLASSES = {
         classes: ['nav', 'nav--list', 'nav__item', 'nav__link', 'nav__link--active', 'nav__link--active-path'],
     },
     '@nera-static/plugin-social-media-links': {
-        range: '^2.3.0',
+        range: '^3.0.0',
         classes: [
             'social-media-links',
             'social-media-links__list',
@@ -250,7 +250,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-search': {
-        range: '^2.4.0',
+        range: '^3.0.0',
         // search__title is not styled: the fixture's search page brings its
         // own page header and sets show_title: false. search__item, __link,
         // __description, __highlight and __empty are created by search.js.
