@@ -1337,3 +1337,10 @@ a[target='_blank']::after {
     display: inline-block;
     text-decoration: none;
 }
+
+/* A link with plugin-link-attributes' new_tab_hint already says so in words:
+   its arrow stays visible but gets an empty alternative text, so a screen
+   reader does not read it out too. */
+a:has(> .nera-new-tab-hint)::after {
+    content: '\00a0\2197' / '';
+}
