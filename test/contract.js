@@ -273,6 +273,17 @@ export const PLUGIN_CLASSES = {
     },
 }
 
+// Plugins whose classes the theme styles without declaring them as peers.
+// plugin-link-attributes: the rule only keeps the new-tab arrow out of a
+// link's name, and an optional peer ^3.2.0 would make npm refuse the theme
+// (ERESOLVE) in a site that still has an older version.
+export const NON_PEER_PLUGIN_CLASSES = {
+    '@nera-static/plugin-link-attributes': {
+        range: '^3.2.0',
+        classes: ['nera-new-tab-hint'],
+    },
+}
+
 // The peers, in the order of PLUGIN_CLASSES.
 export const PLUGINS = Object.keys(PLUGIN_CLASSES)
 

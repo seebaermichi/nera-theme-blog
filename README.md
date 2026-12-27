@@ -371,7 +371,7 @@ Markup of the shared parts: `section.home-series` → `div` (`p` label, `h2` nam
 
 The classes of the other blog themes for elements Plain does not draw (`home-hero*`, `button--primary`, `post-card__location`, `post-card__facts`, `post-card__cover*`, `post__location`, `home-pass*`, `home-statement`, `post__image-note`) are not rendered.
 
-The plugin classes the theme styles, all optional peer dependencies:
+The plugin classes the theme styles; the plugins in the table are optional peer dependencies:
 
 | plugin | peer range | classes |
 |---|---|---|
@@ -382,6 +382,8 @@ The plugin classes the theme styles, all optional peer dependencies:
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav`; keep the plugin's default class names |
 | `@nera-static/plugin-search` | `^3.0.0` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` — on your site's own search page (see [Search](#search)); `search__title` is not styled, the page header is the page's `<h1>` |
 | `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links`, `social-media-links__list`, `__item`, `__link`, `__icon`, `__label` — only inside `.site-footer` |
+
+The theme also styles `nera-new-tab-hint` of `@nera-static/plugin-link-attributes` (3.2.0 or later), which is not a peer dependency: a site may keep an older version, whose links have no hint.
 
 ## What your site must do
 
